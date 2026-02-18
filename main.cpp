@@ -722,9 +722,39 @@ int main()
            delete [] VectorContador;
 
 
+///b) Listar la cantidad de clientes de cada tipo (1 a 10)
+
+     clientesarchivo archivo;
+     Cliente registro;
+     int cantidad = archivo.get_cantidad_archivo();
+     int vectorcliente [10]{}=0;
 
 
 
+   for(int i=0;i<cantidad;i++){
+
+       registro = archivo.leer_archivo(i);
+
+        if(registro.get_tipoCliente()>=1 && registro.get_tipoCliente<=10){
+
+
+            vectorcliente[registro.get_tipoCliente()-1]++;
+
+        }
+
+
+   }
+
+   for(int i=0;i<10;i++){
+
+
+        cout<<"cliente tipo"<<i + 1<<endl;
+        cout<<vectorcliente[i]<<end;
+
+        ///asi sucesivamente con los 10
+
+
+   }
 
 
 
