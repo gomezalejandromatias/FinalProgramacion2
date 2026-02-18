@@ -6,7 +6,8 @@
 using namespace std;
 
 
-class Cliente {
+class Cliente
+{
 private:
     int _dni;
     char _nombreApellido[50];
@@ -17,7 +18,8 @@ private:
     bool _eliminado;
 
 public:
-    Cliente() {
+    Cliente()
+    {
         _dni = 0;
         strcpy(_nombreApellido, "");
         _localidad = 0;
@@ -28,38 +30,83 @@ public:
     }
 
     // GET
-    int get_dni() { return _dni; }
-    const char* get_nombreApellido() { return _nombreApellido; }
-    int get_localidad() { return _localidad; }
-    int get_edad() { return _edad; }
-    int get_genero() { return _genero; }
-    int get_tipoCliente() { return _tipoCliente; }
-    bool get_eliminado() { return _eliminado; }
+    int get_dni()
+    {
+        return _dni;
+    }
+    const char* get_nombreApellido()
+    {
+        return _nombreApellido;
+    }
+    int get_localidad()
+    {
+        return _localidad;
+    }
+    int get_edad()
+    {
+        return _edad;
+    }
+    int get_genero()
+    {
+        return _genero;
+    }
+    int get_tipoCliente()
+    {
+        return _tipoCliente;
+    }
+    bool get_eliminado()
+    {
+        return _eliminado;
+    }
 
     // SET
-    void set_dni(int dni) { _dni = dni; }
-    void set_nombreApellido(const char* nombre) { strcpy(_nombreApellido, nombre); }
-    void set_localidad(int loc) { _localidad = loc; }
-    void set_edad(int edad) { _edad = edad; }
-    void set_genero(int genero) { _genero = genero; }
-    void set_tipoCliente(int tipo) { _tipoCliente = tipo; }
-    void set_eliminado(bool e) { _eliminado = e; }
+    void set_dni(int dni)
+    {
+        _dni = dni;
+    }
+    void set_nombreApellido(const char* nombre)
+    {
+        strcpy(_nombreApellido, nombre);
+    }
+    void set_localidad(int loc)
+    {
+        _localidad = loc;
+    }
+    void set_edad(int edad)
+    {
+        _edad = edad;
+    }
+    void set_genero(int genero)
+    {
+        _genero = genero;
+    }
+    void set_tipoCliente(int tipo)
+    {
+        _tipoCliente = tipo;
+    }
+    void set_eliminado(bool e)
+    {
+        _eliminado = e;
+    }
 };
 
-class Fecha {
+class Fecha
+{
 public:
     int dia;
     int mes;
     int anio;
 
-    Fecha() {
+    Fecha()
+    {
         dia = 1;
         mes = 1;
         anio = 2020;
     }
 };
 
-class Venta {
+class Venta
+{
 private:
     int _dniCliente;
     Fecha _fecha;
@@ -68,7 +115,8 @@ private:
     bool _eliminado;
 
 public:
-    Venta() {
+    Venta()
+    {
         _dniCliente = 0;
         _tipoProducto = 0;
         _importe = 0;
@@ -76,21 +124,54 @@ public:
     }
 
     // GET
-    int get_dniCliente() { return _dniCliente; }
-    Fecha get_fecha() { return _fecha; }
-    int get_tipoProducto() { return _tipoProducto; }
-    float get_importe() { return _importe; }
-    bool get_eliminado() { return _eliminado; }
+    int get_dniCliente()
+    {
+        return _dniCliente;
+    }
+    Fecha get_fecha()
+    {
+        return _fecha;
+    }
+    int get_tipoProducto()
+    {
+        return _tipoProducto;
+    }
+    float get_importe()
+    {
+        return _importe;
+    }
+    bool get_eliminado()
+    {
+        return _eliminado;
+    }
 
     // SET
-    void set_dniCliente(int dni) { _dniCliente = dni; }
-    void set_fecha(int d, int m, int a) { _fecha.dia = d; _fecha.mes = m; _fecha.anio = a; }
-    void set_tipoProducto(int t) { _tipoProducto = t; }
-    void set_importe(float imp) { _importe = imp; }
-    void set_eliminado(bool e) { _eliminado = e; }
+    void set_dniCliente(int dni)
+    {
+        _dniCliente = dni;
+    }
+    void set_fecha(int d, int m, int a)
+    {
+        _fecha.dia = d;
+        _fecha.mes = m;
+        _fecha.anio = a;
+    }
+    void set_tipoProducto(int t)
+    {
+        _tipoProducto = t;
+    }
+    void set_importe(float imp)
+    {
+        _importe = imp;
+    }
+    void set_eliminado(bool e)
+    {
+        _eliminado = e;
+    }
 };
 
-class clientesarchivo {
+class clientesarchivo
+{
 private:
     std::string _nombre_archivo;
 
@@ -109,11 +190,13 @@ public:
 };
 
 
-clientesarchivo::clientesarchivo() {
+clientesarchivo::clientesarchivo()
+{
     _nombre_archivo = "Clientes.dat";
 }
 
-bool clientesarchivo::guardar_archivo(Cliente &registro) {
+bool clientesarchivo::guardar_archivo(Cliente &registro)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "ab");
     if (pfile == nullptr) return false;
 
@@ -123,7 +206,8 @@ bool clientesarchivo::guardar_archivo(Cliente &registro) {
     return (escrito == 1);
 }
 
-Cliente clientesarchivo::leer_archivo(int posicion) {
+Cliente clientesarchivo::leer_archivo(int posicion)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb");
     Cliente registro;
 
@@ -136,7 +220,8 @@ Cliente clientesarchivo::leer_archivo(int posicion) {
     return registro;
 }
 
-int clientesarchivo::get_cantidad_archivo() {
+int clientesarchivo::get_cantidad_archivo()
+{
     int total;
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb");
     if (pfile == nullptr) return 0;
@@ -148,7 +233,8 @@ int clientesarchivo::get_cantidad_archivo() {
     return total / sizeof(Cliente);
 }
 
-bool clientesarchivo::leer_todos(Cliente vector_archivo[], int cantidad) {
+bool clientesarchivo::leer_todos(Cliente vector_archivo[], int cantidad)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb");
     if (pfile == nullptr) return false;
 
@@ -157,7 +243,8 @@ bool clientesarchivo::leer_todos(Cliente vector_archivo[], int cantidad) {
     rewind(pfile);
 
     size_t registros_disponibles = tamanio_archivo / sizeof(Cliente);
-    if ((size_t)cantidad > registros_disponibles) {
+    if ((size_t)cantidad > registros_disponibles)
+    {
         cantidad = (int)registros_disponibles;
     }
 
@@ -167,7 +254,8 @@ bool clientesarchivo::leer_todos(Cliente vector_archivo[], int cantidad) {
     return (leidos == (size_t)cantidad);
 }
 
-bool clientesarchivo::modificar(int posicion, Cliente &registro) {
+bool clientesarchivo::modificar(int posicion, Cliente &registro)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb+");
     if (pfile == nullptr) return false;
 
@@ -178,14 +266,16 @@ bool clientesarchivo::modificar(int posicion, Cliente &registro) {
     return ok;
 }
 
-int clientesarchivo::buscar(int dni) {
+int clientesarchivo::buscar(int dni)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb");
     Cliente registro;
     int posicion = 0;
 
     if (pfile == nullptr) return -1;
 
-    while (fread(&registro, sizeof(Cliente), 1, pfile) == 1) {
+    while (fread(&registro, sizeof(Cliente), 1, pfile) == 1)
+    {
         if (registro.get_dni() == dni) break;
         posicion++;
     }
@@ -196,7 +286,8 @@ int clientesarchivo::buscar(int dni) {
     return -1;
 }
 
-bool clientesarchivo::eliminar(int posicion) {
+bool clientesarchivo::eliminar(int posicion)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb+");
     if (pfile == nullptr) return false;
 
@@ -210,7 +301,8 @@ bool clientesarchivo::eliminar(int posicion) {
     return ok;
 }
 
-bool clientesarchivo::actualizar(Cliente &cliente, int posicion) {
+bool clientesarchivo::actualizar(Cliente &cliente, int posicion)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb+");
     if (pfile == nullptr) return false;
 
@@ -221,7 +313,8 @@ bool clientesarchivo::actualizar(Cliente &cliente, int posicion) {
     return ok;
 }
 
-class ventasarchivo {
+class ventasarchivo
+{
 private:
     std::string _nombre_archivo;
 
@@ -240,11 +333,13 @@ public:
 };
 
 
-ventasarchivo::ventasarchivo() {
+ventasarchivo::ventasarchivo()
+{
     _nombre_archivo = "Ventas.dat";
 }
 
-bool ventasarchivo::guardar_archivo(Venta &registro) {
+bool ventasarchivo::guardar_archivo(Venta &registro)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "ab");
     if (pfile == nullptr) return false;
 
@@ -254,7 +349,8 @@ bool ventasarchivo::guardar_archivo(Venta &registro) {
     return (escrito == 1);
 }
 
-Venta ventasarchivo::leer_archivo(int posicion) {
+Venta ventasarchivo::leer_archivo(int posicion)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb");
     Venta registro;
 
@@ -267,7 +363,8 @@ Venta ventasarchivo::leer_archivo(int posicion) {
     return registro;
 }
 
-int ventasarchivo::get_cantidad_archivo() {
+int ventasarchivo::get_cantidad_archivo()
+{
     int total;
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb");
     if (pfile == nullptr) return 0;
@@ -279,7 +376,8 @@ int ventasarchivo::get_cantidad_archivo() {
     return total / sizeof(Venta);
 }
 
-bool ventasarchivo::leer_todos(Venta vector_archivo[], int cantidad) {
+bool ventasarchivo::leer_todos(Venta vector_archivo[], int cantidad)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb");
     if (pfile == nullptr) return false;
 
@@ -288,7 +386,8 @@ bool ventasarchivo::leer_todos(Venta vector_archivo[], int cantidad) {
     rewind(pfile);
 
     size_t registros_disponibles = tamanio_archivo / sizeof(Venta);
-    if ((size_t)cantidad > registros_disponibles) {
+    if ((size_t)cantidad > registros_disponibles)
+    {
         cantidad = (int)registros_disponibles;
     }
 
@@ -298,7 +397,8 @@ bool ventasarchivo::leer_todos(Venta vector_archivo[], int cantidad) {
     return (leidos == (size_t)cantidad);
 }
 
-bool ventasarchivo::modificar(int posicion, Venta &registro) {
+bool ventasarchivo::modificar(int posicion, Venta &registro)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb+");
     if (pfile == nullptr) return false;
 
@@ -309,14 +409,16 @@ bool ventasarchivo::modificar(int posicion, Venta &registro) {
     return ok;
 }
 
-int ventasarchivo::buscar_por_dni(int dni) {
+int ventasarchivo::buscar_por_dni(int dni)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb");
     Venta registro;
     int posicion = 0;
 
     if (pfile == nullptr) return -1;
 
-    while (fread(&registro, sizeof(Venta), 1, pfile) == 1) {
+    while (fread(&registro, sizeof(Venta), 1, pfile) == 1)
+    {
         if (registro.get_dniCliente() == dni) break;
         posicion++;
     }
@@ -327,7 +429,8 @@ int ventasarchivo::buscar_por_dni(int dni) {
     return -1;
 }
 
-bool ventasarchivo::eliminar(int posicion) {
+bool ventasarchivo::eliminar(int posicion)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb+");
     if (pfile == nullptr) return false;
 
@@ -341,7 +444,8 @@ bool ventasarchivo::eliminar(int posicion) {
     return ok;
 }
 
-bool ventasarchivo::actualizar(Venta &venta, int posicion) {
+bool ventasarchivo::actualizar(Venta &venta, int posicion)
+{
     FILE *pfile = fopen(_nombre_archivo.c_str(), "rb+");
     if (pfile == nullptr) return false;
 
@@ -352,7 +456,8 @@ bool ventasarchivo::actualizar(Venta &venta, int posicion) {
     return ok;
 }
 
-bool existeArchivo(const char* nombre) {
+bool existeArchivo(const char* nombre)
+{
     FILE* p = fopen(nombre, "rb");
     if (p == nullptr) return false;
     fclose(p);
@@ -360,12 +465,14 @@ bool existeArchivo(const char* nombre) {
 }
 
 
-void cargarDatosIniciales() {
+void cargarDatosIniciales()
+{
     clientesarchivo ac;
     ventasarchivo av;
 
     // --- CLIENTES ---
-    if (!existeArchivo("Clientes.dat")) {
+    if (!existeArchivo("Clientes.dat"))
+    {
         Cliente c;
 
         c.set_dni(40111222);
@@ -394,7 +501,8 @@ void cargarDatosIniciales() {
     }
 
     // --- VENTAS ---
-    if (!existeArchivo("Ventas.dat")) {
+    if (!existeArchivo("Ventas.dat"))
+    {
         Venta v;
 
         // desde 2020 en adelante (como dice el enunciado)
@@ -424,50 +532,204 @@ void cargarDatosIniciales() {
     }
 }
 
+class ClienteFrecuente
+{
+
+
+private:
+    int Dni;
+    char Nombre [30];
+    int CantidadVnetas;
+
+
+public:
+
+    ClienteFrecuente() {};
+
+    void setDni(int dni)
+    {
+        _dni = dni;
+    }
+
+    void setNombre(const char* nombre)
+    {
+        strcpy(_nombre, nombre);
+    }
+
+    void setCantidadVentas(int cantidad)
+    {
+        _cantidadVentas = cantidad;
+    }
+
+    // ---- GET ----
+    int getDni()
+    {
+        return _dni;
+    }
+
+    const char* getNombre()
+    {
+        return _nombre;
+    }
+
+    int getCantidadVentas()
+    {
+        return _cantidadVentas;
+    }
+
+};
+class ClienteFrecuenteArchivo{
+
+    private:
+    std::string _nombre_archivo;
+
+public:
+      ClienteFrecuenteArchivo();
+
+    bool guardar_archivo(Venta &registro);
+
+
+};
+
+bool ClienteFrecuenteArchivo::guardar_archivo(ClienteFrecuente registro){
+
+
+  FILE *pfile = fopen(_nombre_archivo.c_str(), "ab");
+    if (pfile == nullptr) return false;
+
+    int escrito = fwrite(&registro, sizeof(ClienteFrecuente), 1, pfile);
+    fclose(pfile);
+
+    return (escrito == 1);
+
+
+
+}
+ClienteFrecuenteArchivo::ClienteFrecuenteArchivo(){
+
+
+ _nombre_archivo = "ClientesFrecuentes.dat";
+
+
+}
+
+
 
 
 int main()
 {
 
-      ventasarchivo ventasarchivo;
-      clientesarchivo clientearchivo;
 
-      int cantidad = ventasarchivo.get_cantidad_archivo();
-      int cantidad2 = clientearchivo.get_cantidad_archivo();
+    int opcion;
 
-        Venta* venta= new Venta[cantidad];
-        Cliente* cliente = new Cliente[cantidad2];
+    do
+    {
+        cout << "\n--- MENU ---\n";
+        cout << "1) Alta\n";
+        cout << "2) Modificar nombre\n";
+        cout << "3) Listar\n";
+        cout << "0) Salir\n";
+        cout << "Opcion: ";
+        cin >> opcion;
 
- /*
-      for(int i=0;i<cantidad;i++){
+        switch (opcion)
+        {
+        case 1:
+            // llamar a funcion alta();
+            break;
+        case 2:
+            // llamar a funcion modificar();
+            break;
+        case 3:
+            // llamar a funcion listar();
+            break;
+        case 0:
+            cout << "Fin del programa\n";
+            break;
+        default:
+            cout << "Opcion invalida\n";
+        }
 
-        venta[i] = ventasarchivo.leer_archivo(i);
-
-
-        cout<<"Ventas"<<venta[i].get_dniCliente()<<endl;
-
-      }
-*/
-
-
-
-
-      for(int i=0;i<cantidad2;i++){
-
-        cliente[i]= clientearchivo.leer_archivo(i);
-
-        cout<<"clientes"<<cliente[i].get_dni()<<endl;
-        cout<<"clientes"<<cliente[i].get_nombreApellido()<<endl;
-
-        cout<<"clientes"<<cliente[i].get_tipoCliente()<<endl;
-
-        cout<<"clientes"<<cliente[i].get_edad()<<endl;
+    }
+    while (opcion != 0);
 
 
-      }
+   // a) Generar un archivo nuevo llamado ClientesFrecuentes.dat con los clientes que hayan realizado más de 10 ventas.
 
-     delete [] venta;
-     delete [] cliente;
+
+   Venta v;
+   ClienteFrecuenteArchivo cfa;
+   clientesarchivo ca;
+   ventasarchivo va;
+
+
+   int cliente = ca.get_cantidad_archivo();
+   int venta = va.get_cantidad_archivo();
+
+   Cliente* VectorCliente = new Cliente [cliente];
+   int* VectorContador = new int [venta];
+   float CantidadTotal=0;
+
+   ///guardo todos los clientes
+   for(int i=0;i<cliente;i++){
+
+       VectorCliente[i]= ca.leer_archivo(i);
+
+           }
+           ///recorro las ventas
+           for(int i=0;i<venta;i++){
+
+             v=va.leer_archivo(i);
+             for(int j=0;j<cliente;j++){
+             if(VectorCliente[j].get_dni()==v.get_dniCliente()){
+
+
+                VectorContador[i]++;
+
+                 break;
+             }
+
+
+             }
+
+
+
+           }
+
+
+           ///cuento si son mas de 10 las compras y guardo
+           for(int i=0;i<venta;i++){
+
+
+               if(VectorContador[i]>10){
+
+
+                 ClienteFrecuente cf;
+
+                 cf.setDni(VectorCliente[j].get_dni());
+                 cf.setNombre(VectorCliente[j].get_nombreApellido());
+                 cf.setCantidadVentas(VectorContador[j]);
+
+                 cfa.guardar_archivo(cf);
+
+
+               }
+
+
+           }
+
+           delete [] VectorCliente;
+           delete [] VectorContador;
+
+
+
+
+
+
+
+
+
+
 
     return 0;
 }
