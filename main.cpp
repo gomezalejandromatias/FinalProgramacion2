@@ -619,7 +619,7 @@ ClienteFrecuenteArchivo::ClienteFrecuenteArchivo(){
 int main()
 {
 
-
+/*
     int opcion;
 
     do
@@ -654,7 +654,7 @@ int main()
     while (opcion != 0);
 
 
-   // a) Generar un archivo nuevo llamado ClientesFrecuentes.dat con los clientes que hayan realizado m�s de 10 ventas.
+   // a) Generar un archivo nuevo llamado ClientesFrecuentes.dat con los clientes que hayan realizado más de 10 ventas.
 
 
    Venta v;
@@ -755,10 +755,91 @@ int main()
 
 
    }
+*/
+/*
+  //metodo cargar
+    void cargar() {
+        cout << "ID: ";
+        cin >> _id;
 
+        cout << "Nombre: ";
+        cin >> _nombre;
 
+        cout << "Apellido: ";
+        cin >> _apellido;
 
+        cout << "Categoria: ";
+        cin >> _categoria;
 
+        _activo = true;
+    }
+
+        ArchivoSocio archivo;
+    Socio socio;
+
+    socio.cargar();
+
+    if (archivo.agregarRegistro(socio)) {
+        cout << "Socio guardado correctamente." << endl;
+    }
+    else {
+        cout << "Error al guardar el socio." << endl;
+    } */
+
+ /*   ///metodo modificar
+        ArchivoSocio archivo;
+    int id;
+
+    cout << "Ingrese ID del socio a modificar: ";
+    cin >> id;
+
+    int pos = archivo.buscarPorID(id);
+
+    if (pos == -1) {
+        cout << "Socio no encontrado." << endl;
+        return;
+    }
+
+    Socio reg = archivo.leerRegistro(pos);
+
+    char nuevaCat[20];
+    cout << "Nueva categoria: ";
+    cin >> nuevaCat;
+
+    reg.setCategoria(nuevaCat);
+
+    if (archivo.modificarRegistro(reg, pos)) {
+        cout << "Categoria modificada correctamente." << endl;
+    }
+    else {
+        cout << "Error al modificar." << endl;
+    }
+
+   */
+   ///eliminar
+   /*    ArchivoSocio archivo;
+    int id;
+
+    cout << "Ingrese ID del socio a eliminar: ";
+    cin >> id;
+
+    int pos = archivo.buscarPorID(id);
+
+    if (pos == -1) {
+        cout << "Socio no encontrado." << endl;
+        return;
+    }
+
+    Socio reg = archivo.leerRegistro(pos);
+
+    reg.setActivo(false);   // 🔴 Marcamos como eliminado
+
+    if (archivo.modificarRegistro(reg, pos)) {
+        cout << "Socio eliminado correctamente." << endl;
+    }
+    else {
+        cout << "Error al eliminar." << endl;
+    }*/
 
 
     return 0;
